@@ -50,4 +50,18 @@ hgsid on
 exonArrows on
 ```
 
+* Other features track for malGlo1:
+
+```
+track othersTrackRefSeq_local
+shortLabel RefSeq Other (local)
+longLabel Other Features from NCBI RefSeq
+group genes
+priority 39.1
+visibility pack
+color 26,175,0
+type bed 6 +
+exonArrows on
+```
+
 * Go back to directory `/kentsrc/trackDb/` and `make alpha`
