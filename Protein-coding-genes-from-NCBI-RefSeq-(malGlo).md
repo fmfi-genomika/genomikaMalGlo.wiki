@@ -14,7 +14,22 @@ $ cat malGlo1.gtf |sed -e 's#^.*transcript_id\s"##g' | sed -e 's#";.*\sPROTEIN_I
 $ cat malGlo1.gtf |sed -e 's#^.*transcript_id\s"##g' | sed -e 's#";.*\sPROTEIN_ID "# #' | sed -e 's#";.*$##' | awk '{print $2 " " $1}' | sort | uniq | awk '{print $1}' | uniq | wc -l
 4286
 ```
+* Update the names (first column) with `PROTEIN_ID` data:
 
+```
+cat malGlo1.gtf | perl -lne 'my @p = split("\t", $_); ($p[0]) = $_ =~ /PROTEIN_ID "([^"]+)"/; print(join("\t", @p));' > malGlo1_better_names.gtf
+```
+
+* Convert the file to Gene Pred format
+
+```
+gtfToGenePred malGlo1_better_names.gtf malGlo1_better_names.gp
+```
+
+* Load it in
+```
+hgLoadGenePred malGlo1 ncbi_genes malGlo1_better_names.gp
+```
 
 ### Update and show
 * Write your track info into: `/kentsrc/trackDb/malGlo/malGlo1/trackDb.ra`
