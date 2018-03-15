@@ -6,7 +6,7 @@ This page explains how to add protein coding gene track from NCBI RefSeq to DB s
 * Convert gff file to gtf file with script [gff3togtf.pl](https://github.com/bbrejova/genomika-2017/blob/master/track_scripts/gff3togtf.pl). Name of my file in gtf format is saccer.gtf
 `perl gff3togtf.pl GCF_000181695.1_ASM18169v1_genomic.gff > malGlo.gtf 2> malGlo.gtf.err`
 * Create folder for track for example `/data/malGlo/NCBI` and put your file in gtf format and files which were created by script there.
-* Next, we'll check whether the `PROTEIN_ID` is unique per each chromosome name
+* Check whether the `PROTEIN_ID` is unique per each chromosome name
 
 ```
 $ cat malGlo1.gtf |sed -e 's#^.*transcript_id\s"##g' | sed -e 's#";.*\sPROTEIN_ID "# #' | sed -e 's#";.*$##' | awk '{print $2 " " $1}' | sort | uniq | awk '{print $1}' | wc -l
