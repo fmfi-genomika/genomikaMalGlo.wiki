@@ -31,6 +31,31 @@ gtfToGenePred malGlo1_better_names.gtf malGlo1_better_names.gp
 hgLoadGenePred malGlo1 ncbi_genes malGlo1_better_names.gp
 ```
 
+* Correct otherFeatures names with command: cat otherFeatures.bed | sed -re "s/(transcript:)([-a-zA-Z0-9\(\)]+)(\t[0-9\.]\t[-\+\.]\t[-a-zA-Z0-9\(\)]+,\smRNA)/\2_mRNA\3/" > otherFeatures.roman.bed
+
+* Create sql file `othersTrackRefSeq_local.sql`:
+
+```
+CREATE TABLE othersTrackRefSeq_local (
+    bin smallint not null,	# Index field
+    chrom varchar(255) not null,	# Chromosome in chrNN format
+    chromStart int not null,	# Start (zero based)
+    chromEnd int not null,	# End (non-inclusive)
+    name varchar(255) not null,	# Feature name
+    score int not null,	# Always 0
+    strand char(1) not null,	# Strand: +, - or .
+    type varchar(255) not null,	# Feature type
+              #Indices
+    INDEX(chrom(8),bin),
+    INDEX(name(12))
+);
+```
+
+* Copy track to DB with: 
+```
+hgLoadBed -allowStartEqualEnd malGlo1 othersTrackRefSeq_local otherFeatures.roman.bed -tab -sqlTable=othersTrackRefSeq_local.sql
+```
+
 ### Update and show
 * Write your track info into: `/kentsrc/trackDb/malGlo/malGlo1/trackDb.ra`
 * Gene track for malGlo1 genes:
