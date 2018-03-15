@@ -17,7 +17,7 @@ $ cat malGlo1.gtf |sed -e 's#^.*transcript_id\s"##g' | sed -e 's#";.*\sPROTEIN_I
 * Update the names (first column) with `PROTEIN_ID` data:
 
 ```
-cat malGlo1.gtf | perl -lne 'my @p = split("\t", $_); ($p[0]) = $_ =~ /PROTEIN_ID "([^"]+)"/; print(join("\t", @p));' > malGlo1_better_names.gtf
+cat malGlo1.gtf | perl -lne 'my @p = split("\t", $_); $p[0] =~ s/^chr//; my ($pid) = $_ =~ /PROTEIN_ID "([^"]+)"/; $p[8] = ($p[8] =~ s/transcript_id "[^"]+"/transcript_id "$pid"/r); print(join("\t", @p))' > malGlo1_better_names.gtf
 ```
 
 * Convert the file to Gene Pred format
