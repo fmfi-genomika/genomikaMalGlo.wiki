@@ -31,11 +31,15 @@ gtfToGenePred malGlo1_better_names.gtf malGlo1_better_names.gp
 hgLoadGenePred malGlo1 ncbi_genes malGlo1_better_names.gp
 ```
 
-* Correct otherFeatures names with command: cat otherFeatures.bed | sed -re "s/(transcript:)([-a-zA-Z0-9\(\)]+)(\t[0-9\.]\t[-\+\.]\t[-a-zA-Z0-9\(\)]+,\smRNA)/\2_mRNA\3/" > otherFeatures.roman.bed
+* Correct otherFeatures names with command: 
+
+```bash
+cat otherFeatures.bed | sed -re "s/(transcript:)([-a-zA-Z0-9\(\)]+)(\t[0-9\.]\t[-\+\.]\t[-a-zA-Z0-9\(\)]+,\smRNA)/\2_mRNA\3/" > otherFeatures.roman.bed
+```
 
 * Create sql file `othersTrackRefSeq_local.sql`:
 
-```
+```sql
 CREATE TABLE othersTrackRefSeq_local (
     bin smallint not null,	# Index field
     chrom varchar(255) not null,	# Chromosome in chrNN format
