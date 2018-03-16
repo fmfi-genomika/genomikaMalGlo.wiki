@@ -14,7 +14,7 @@ $ cat malGlo1.gtf |sed -e 's#^.*transcript_id\s"##g' | sed -e 's#";.*\sPROTEIN_I
 $ cat malGlo1.gtf |sed -e 's#^.*transcript_id\s"##g' | sed -e 's#";.*\sPROTEIN_ID "# #' | sed -e 's#";.*$##' | awk '{print $2 " " $1}' | sort | uniq | awk '{print $1}' | uniq | wc -l
 4286
 ```
-* Update the track_id (in the last column) with `PROTEIN_ID`:
+* Update the transcript_id (in the last column) with `PROTEIN_ID`:
 
 ```
 cat malGlo1.gtf | perl -lne 'my @p = split("\t", $_); $p[0] =~ s/^chr//; my ($pid) = $_ =~ /PROTEIN_ID "([^"]+)"/; $p[8] = ($p[8] =~ s/transcript_id "[^"]+"/transcript_id "$pid"/r); print(join("\t", @p))' > malGlo1_better_names.gtf
