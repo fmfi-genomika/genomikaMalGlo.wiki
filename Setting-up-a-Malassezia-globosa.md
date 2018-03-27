@@ -22,11 +22,14 @@ This is what you should do if you want to replicate this process:
 ```
 5. Make sure, you have properly set up `.hg.conf` in your `~/` directory. This file can be found in `/data/.hg.conf` and sets up a connection parameters to database. Then create new db with `hgsql -e "create database malGlo1;" mysql`
 
-6. Run following commadn to load basic table structures `hgsql malGlo1 < /kentsrc/kent/src/hg/lib/grp.sql`
+6. Run following commands to load basic table structures:
+```
+ hgsql malGlo1 < /kentsrc/kent/src/hg/lib/grp.sql
 
-7. `hgLoadSqlTab -notOnServer malGlo1 chromInfo /kentsrc/kent/src/hg/lib/chromInfo.sql /var/lib/mysql-files/chromInfo.tab`
+ hgLoadSqlTab -notOnServer malGlo1 chromInfo /kentsrc/kent/src/hg/lib/chromInfo.sql /var/lib/mysql-files/chromInfo.tab
+```
 
-8. Run these command to set up GC5Base track
+7. Run these command to set up GC5Base track
 ```
     hgGcPercent -wigOut -doGaps -file=stdout -win=5 -verbose=0 malGlo1 malGlo1.2bit | wigEncode stdin bed/gc5Base/gc5Base.{wig,wib} 
     hgGoldGapGl malGlo1 Malassezia_globosa.GCF_000181695.1.dna.chromosome.A.agp 
@@ -36,7 +39,7 @@ This is what you should do if you want to replicate this process:
 
     hgLoadWiggle -pathPrefix=/gbdb/malGLo1/wib malGlo1 gc5Base bed/gc5Base/gc5Base.wig
 ```
-9. add species to `hgcentral` database. Look on the other values inserted into the table and description of the tables 
+8. add species to `hgcentral` database. Look on the other values inserted into the table and description of the tables 
 to insert specific values to following tables. Taxonomy ID can be found at https://www.ncbi.nlm.nih.gov/taxonomy
 ```
 hgsql hgcentral -e '
@@ -45,9 +48,9 @@ insert into defaultDb values ( ... );
 insert into genomeClade values ( ... );
 '
 ```
-10. Copy any `trackDb.ra` from /kentsrc/trackDb/malGlo/malGlo1/trackDb.ra file
+9. Copy any `trackDb.ra` from /kentsrc/trackDb/malGlo/malGlo1/trackDb.ra file
 
-11. Add remove any content and add your GC5Base track.
+10. Add remove any content and add your GC5Base track.
 ```
 track gc5Base
 shortLabel GC Percent
@@ -65,5 +68,5 @@ viewLimits 30:70
 spanList 5
 type wig 0 100
 ``` 
-12. Check if everything is working at http://genomika.compbio.fmph.uniba.sk/cgi-bin/hgTracks?db=malGlo1
+11. Check if everything is working at http://genomika.compbio.fmph.uniba.sk/cgi-bin/hgTracks?db=malGlo1
 You should see default part of the genome that you inserted into `hgcentral.dbDb` table and `GC5Base` track 
