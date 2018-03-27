@@ -22,7 +22,7 @@ This is what you should do if you want to replicate this process:
 ```
 4. Make sure, you have properly set up `.hg.conf` in your `~/` directory. This file can be found in `/data/.hg.conf` and sets up a connection parameters to database. Then create new db with `hgsql -e "create database malGlo1;" mysql`
 
-5. `hgsql malGlo1 < /kentsrc/kent/src/hg/lib/grp.sql`
+5. Run following commadn to load basic table structures `hgsql malGlo1 < /kentsrc/kent/src/hg/lib/grp.sql`
 
 6. `hgLoadSqlTab -notOnServer malGlo1 chromInfo /kentsrc/kent/src/hg/lib/chromInfo.sql /var/lib/mysql-files/chromInfo.tab`
 
