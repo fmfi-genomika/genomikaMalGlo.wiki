@@ -2,7 +2,7 @@ We want to add new organism Malassezia globosa.
 
 This is what you should do if you want to replicate this process:
 
-1. Download data from [ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/181/695/GCF_000181695.1_ASM18169v1/GCF_000181695.1_ASM18169v1_genomic.fna.gz]. We used `GCF_000181695.1_ASM18169v1_genomic.fna.gz`.
+1. Download data from [ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/181/695/GCF_000181695.1_ASM18169v1/GCF_000181695.1_ASM18169v1_genomic.fna.gz](ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/181/695/GCF_000181695.1_ASM18169v1/GCF_000181695.1_ASM18169v1_genomic.fna.gz). We used `GCF_000181695.1_ASM18169v1_genomic.fna.gz`.
 
 2. Unzip it and you get `GCF_000181695.1_ASM18169v1_genomic.fna`. That contains all chromosomes.
 
