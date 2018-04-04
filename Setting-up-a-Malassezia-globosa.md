@@ -37,7 +37,7 @@ This is what you should do if you want to replicate this process:
     mkdir wib
     ln -s $( readlink -m bed ) wib/
 
-    hgLoadWiggle -pathPrefix=/gbdb/malGLo1/wib malGlo1 gc5Base bed/gc5Base/gc5Base.wig
+    hgLoadWiggle -pathPrefix=/gbdb/malGlo1/wib malGlo1 gc5Base bed/gc5Base/gc5Base.wig
 ```
 8. add species to `hgcentral` database. Look on the other values inserted into the table and description of the tables 
 to insert specific values to following tables. Taxonomy ID can be found at https://www.ncbi.nlm.nih.gov/taxonomy
