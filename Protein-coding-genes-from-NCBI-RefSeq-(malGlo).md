@@ -3,8 +3,11 @@ This page explains how to add protein coding gene track from NCBI RefSeq to DB s
 ## **Malassezia globosa  genome ([malGlo](https://www.ncbi.nlm.nih.gov/genome/701?genome_assembly_id=30575))**
 ### Adding track to DB
 * Download [gff file](ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/181/695/GCF_000181695.1_ASM18169v1/GCF_000181695.1_ASM18169v1_genomic.gff.gz).
-* Convert gff file to gtf file with script [gff3togtf.pl](https://github.com/bbrejova/genomika-2017/blob/master/track_scripts/gff3togtf.pl). Name of my file in gtf format is malGlo.gtf
-`perl gff3togtf.pl GCF_000181695.1_ASM18169v1_genomic.gff > malGlo.gtf 2> malGlo.gtf.err`
+* Convert gff file to gtf file with script [gff3togtf.pl](https://github.com/bbrejova/genomika-2017/blob/master/track_scripts/gff3togtf.pl). Note that the name of my file in gtf format is `malGlo.gtf`
+
+```
+perl gff3togtf.pl GCF_000181695.1_ASM18169v1_genomic.gff > malGlo.gtf 2> malGlo.gtf.err
+```
 * Create folder for track for example `/data/malGlo/NCBI` and put your file in gtf format and files which were created by script there.
 * Check whether the `PROTEIN_ID` is unique per each chromosome name
 
