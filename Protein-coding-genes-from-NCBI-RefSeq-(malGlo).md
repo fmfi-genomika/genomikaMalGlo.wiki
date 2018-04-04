@@ -9,7 +9,7 @@ This page explains how to add protein coding gene track from NCBI RefSeq to DB s
 perl gff3togtf.pl GCF_000181695.1_ASM18169v1_genomic.gff > malGlo.gtf 2> malGlo.gtf.err
 ```
 * Create folder for track for example `/data/malGlo/NCBI` and put your file in gtf format and files which were created by script there.
-* Check whether the `PROTEIN_ID` is unique per each chromosome name
+* Check whether the `PROTEIN_ID` is unique per each `transcript_id`
 
 ```
 $ cat malGlo1.gtf |sed -e 's#^.*transcript_id\s"##g' | sed -e 's#";.*\sPROTEIN_ID "# #' | sed -e 's#";.*$##' | awk '{print $2 " " $1}' | sort | uniq | awk '{print $1}' | wc -l
@@ -17,6 +17,9 @@ $ cat malGlo1.gtf |sed -e 's#^.*transcript_id\s"##g' | sed -e 's#";.*\sPROTEIN_I
 $ cat malGlo1.gtf |sed -e 's#^.*transcript_id\s"##g' | sed -e 's#";.*\sPROTEIN_ID "# #' | sed -e 's#";.*$##' | awk '{print $2 " " $1}' | sort | uniq | awk '{print $1}' | uniq | wc -l
 4286
 ```
+
+The same number outputed in both cases above suggest `PROTEIN_ID` is indeed unique.
+
 * Update the transcript_id (in the last column) with `PROTEIN_ID`:
 
 ```
