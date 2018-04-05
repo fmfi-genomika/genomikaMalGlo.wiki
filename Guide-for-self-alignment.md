@@ -22,7 +22,7 @@ Convert MAF format into tabular format PSL
 From table (format PSL) filter out rows under length (in bp) and under threshold (in percentage). output file is generated with filename selfal**length**_**threshold**.psl:
 <br>Run cmd (e.g.):
 	`python3 filter.py length threshold input_file`
-You can find script filter.py in (TODO) folder.	
+You can find script filter_psl.py in (TODO) folder.	
 
 ### #5 
 Convert PSL format into CHAIN format
