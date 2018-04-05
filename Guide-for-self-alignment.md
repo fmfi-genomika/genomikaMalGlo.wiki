@@ -30,7 +30,7 @@ Convert PSL format into CHAIN format
 	`pslToChain pls_file outputfilename.chain`
 	
 ### #6
-fix bed coordinates on reverse strand
+Fix bad coordinates on reverse strand.
 <br>Run cmd:
 	`perl -lane 'if ($F[0] eq "chain" && $F[9] eq "-") { ($F[10],$F[11]) = ($F[8]-$F[11], $F[8]-$F[10]); print join(" ", @F) } else { print }' selfal100_90.chain > selfal.chain`
 
