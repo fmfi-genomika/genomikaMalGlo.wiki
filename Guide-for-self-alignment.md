@@ -1,6 +1,7 @@
 Requirements: lastdb, lastal, convert-maf, python3, pslToChain, perl, hgLoadChain
 ***
-
+All steps, except 2, were processed in few seconds. Step 2 was running few minutes.
+***
 # Steps:
 ### #1
 Prepare sequence for subsequence alignment.
