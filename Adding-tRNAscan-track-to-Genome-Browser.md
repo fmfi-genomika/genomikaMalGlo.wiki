@@ -27,8 +27,8 @@ $ brew install infernal
 
 #### Otherwise:
 
-1) download [Infernal](http://eddylab.org/infernal/)
-2) run commands found in INSTALL file to install it
+1) Download [Infernal](http://eddylab.org/infernal/)
+2) Run commands found in INSTALL file to install it
 
 ## Installing tRNAscan-SE
 
@@ -55,10 +55,10 @@ Runtime on my computer (MBP 2016 - 2GHz i5): 38 seconds
 
 # Adding track to Genome Browser
 
-1) connect to genomika server via ssh
-2) copy `tRNAs.bed` file into `/gbdb/malGlo1/bed/tRNAgenes/` folder
-3) open file /kentsrc/trackDb/malGlo/malGlo1/trackDb.ra
-4) append following track entry to this file:
+1) Connect to genomika server via ssh
+2) Copy `tRNAs.bed` file into `/gbdb/malGlo1/bed/tRNAgenes/` folder
+3) Open `/kentsrc/trackDb/malGlo/malGlo1/trackDb.ra` file
+4) Append track entry into this file. In our case, we appended:
 ```
 track tRNAs
 shortLabel tRNA Genes
@@ -70,8 +70,8 @@ type bed 12
 nextItemButton on
 priority 10
 ```
-5) run `hgsql` and use `show databases;` to see, what DB you will be using. In our case, it was `malGlo1`, but let's say it is `DB_NAME`
-6) run `hgLoadBed DB_NAME tRNAs /gbdb/malGlo1/bed/tRNAgenes/tRNAs.bed` to import our track into database, where tRNAs is the track name we inserted into trackDb file
-7) run `make alpha` to re-build Genome Browser with it's new track
+5) Run `hgsql` and use `show databases;` to see, what DB you will be using. In our case, it was `malGlo1`, but let's say it is `[DB_NAME]`
+6) Run `hgLoadBed [DB_NAME] [tRNAs] /gbdb/malGlo1/bed/tRNAgenes/tRNAs.bed` to import our track into database. [tRNAs] is the track name we inserted into trackDb file. If you won't use the correct name, Genome Browser won't detect this new track.
+7) Run `make alpha` to re-build Genome Browser with it's new track
 
 And you are all done :)
