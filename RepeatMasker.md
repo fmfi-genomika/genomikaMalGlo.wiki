@@ -9,5 +9,3 @@ hgLoadOut your_organism reference.fna.out
 ```
 
 The track should now be loaded and available in the browser.
-
-Note that in the last command, use the general name of the organism (if you are working on malGlo1 for example, use only malGlo)
