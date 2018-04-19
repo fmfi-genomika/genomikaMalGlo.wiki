@@ -17,3 +17,7 @@ Run phyloFit and phyloP
 We get pholyFit.mod out of this, 5 mins locally, cca 20 minutes on genomika server
 
 `phyloP --msa-format MAF phyloFit.mod aln.maf > report.txt`
+
+Output of this is
+
+`ERROR: bad character in alignment ('Y')`
