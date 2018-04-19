@@ -20,7 +20,7 @@ We have a very small genome and `--genomeSAindexNbases` must be scaled down. See
 ## Step 4: convert wig to bigwig
 `wigToBigWig Signal.UniqueMultiple.str1.out.wig chrom.sizes rnaSeq.bw`
 
-## Step 5: move rnaSeq.bw to proper directory
+## Step 5: move `rnaSeq.bw` to proper directory
 `mv rnaSeq.bw /gbdb/malGlo1/`
 
 ## Step 6: create table and add path to rnaSeq.bw - after running `hgsql malGlo1`
