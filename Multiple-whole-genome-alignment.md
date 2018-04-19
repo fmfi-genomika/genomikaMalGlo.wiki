@@ -88,3 +88,33 @@ ls aln-parts/* | perl -lane 'system("maf_sort $F[0] malGlo1 >new-$F[0]")'
 cat new-aln-parts/* | grep -v eof > aln.maf
 
 ```
+
+## Adding the track to browser
+
+Load the data into database:
+
+```
+hgLoadMafSummary malGlo1 malGloMultAlignLocal aln.maf
+hgLoadMaf malGlo1 malGloMultAlignLocal aln.maf
+```
+
+Add this configuration to trackDb.ra:
+
+```
+track malGloMultAlignLocal
+shortLabel Multiz Alignment (L)
+longLabel malGlo Alignment (Local)
+group compGeno
+speciesOrder malSym1 malCap1 malDer1 malEqu1 malNana1 malPac1 malRes1
+visibility dense
+color 0,0,255
+type wigMaf
+viewLimits 0:1
+autoScale off
+maxHeightPixels 50:50:11
+html malGloMultAlignLocal
+```
+
+**Warning:** speciesOrder should NOT contain the reference organism name. The line speciesOrder contains all the organisms that were used in multiple alignment except the reference one.
+
+`make alpha`
