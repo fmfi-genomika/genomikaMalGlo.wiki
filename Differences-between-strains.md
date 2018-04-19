@@ -37,7 +37,7 @@ CREATE TABLE strain_X (fileName varchar(255));
 INSERT INTO strain_X VALUES ('/gbdb/your_organism/strain_difference/variant_strain_X.new.vcf.gz');
 ```
 
-Note: it might be possible to create a composite track, eliminating the need for several tables in the database. We were however unable to do so. If you want to give it a try, read up on how composite tracks work [here].(https://genome.ucsc.edu/goldenpath/help/trackDb/trackDbHub.html#compositeTrack)
+Note: it might be possible to create a composite track, eliminating the need for several tables in the database. We were however unable to do so. If you want to give it a try, read up on how composite tracks work [here](https://genome.ucsc.edu/goldenpath/help/trackDb/trackDbHub.html#compositeTrack).
 
 ## Adding track to browser
 
