@@ -22,10 +22,10 @@ The goal is to create chains from malGlo to malSym.
 ## Step 6: fix bad coordinates on reverse strand
 `perl -lane 'if ($F[0] eq "chain" && $F[9] eq "-") { ($F[10],$F[11]) = ($F[8]-$F[11], $F[8]-$F[10]); print join(" ", @F) } else { print }' malGloToMalSym_tmp.chain > malGloToMalSym.chain`
 
-## Step 7: load into database malGlo1 and table malGloToMalSym
+## Step 7: load into database `malGlo1` and table `malGloToMalSym`
 `hgLoadChain malGlo1 malGloToMalSym malGloToMalSym.chain`
 
-## Step 8: change trackDb.ra
+## Step 8: change `trackDb.ra`
 ```
 track malGloToMalSym
 shortLabel Chains between malGlo and malSym
