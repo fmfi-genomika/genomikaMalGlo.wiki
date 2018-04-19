@@ -1,6 +1,6 @@
 ###
 
-#### Input data
+## Input data
 
 We first downloaded the `.fna` files of the following:  
 
