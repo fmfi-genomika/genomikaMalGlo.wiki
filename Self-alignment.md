@@ -17,7 +17,7 @@ parameter -E maximum expected alignments per square giga (1e+18/D/reSize/numOfSt
 ### #3
 Convert MAF format into tabular format PSL
 <br>Run cmd:
-	`convert-maf psl self.maf > tmp.psl`
+	`maf-convert psl self.maf > tmp.psl`
 	
 ### #4
 From table (format PSL) filter out rows under length (in bp) and under threshold (in percentage). output file is generated with filename selfal**length**_**threshold**.psl:
