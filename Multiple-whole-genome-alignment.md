@@ -30,12 +30,12 @@ For future use, we extracted a phylogenetic tree of related species from [this f
 
 ## Processing
 
-First we extract each of the genomes and run it through a preprocessing script, that makes sure it is in the correct format for the TBA program.
+First we extract each of the genomes and run it through a preprocessing script, that makes sure it is in the correct format for the TBA program. The script is in the repository.
 
 
 ```
 zcat malXYZ.fa.gz > tmp
-../scripts/preprocFa.pl malXYZ1 < tmp > malXYZ1
+preprocFa.pl malXYZ1 < tmp > malXYZ1
 
 ```
 
