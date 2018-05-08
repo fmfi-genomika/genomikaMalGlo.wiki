@@ -1,6 +1,6 @@
 1) Download and install [Phast](http://compgen.cshl.edu/phast/), but it should be accessible on genomika
 
-2) We need to know, what the tree looks like, which was done in previous task:
+2) We need to know, what the tree looks like (from previous task):
 
 ```
 ((malRes1 malGlo1) ((((malSym1 (malDer1 malCap1)) malEqu1) malNana1) malPac1))
