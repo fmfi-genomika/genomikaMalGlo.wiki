@@ -38,9 +38,12 @@ Then execute scripts located here: https://github.com/fmfi-genomika/genomika-201
 ./doPhyloFit.sh "((malRes1,malGlo1),((((malSym1,(malDer1,malCap1)),malEqu1),malNana1),malPac1))"
 ./doPhyloP.sh
 ```
-We get an error:
+
+This didnt work on MacOS (-format -1 is not recognized), had to do it on genomika
+```
+ls wigs/* -format -1 | xargs cat | wigEncode stdin phyloP7way.wig phyloP7way.wib > wigEncode.log 2>&1 &
+```
 
 ```
-warning: maf_read: MAF file must be sorted with respect to reference sequence if store_order=TRUE.  Ignoring out-of-order blocks
-ERROR maf_read_subset: invalid idx_offset -2
+hgLoadWiggle malGlo1 phyloP7way_local phyloP7way.wig -pathPrefix=/data/malGlo/phyloP7wayTrack
 ```
