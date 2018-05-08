@@ -39,11 +39,38 @@ Then execute scripts located here: https://github.com/fmfi-genomika/genomika-201
 ./doPhyloP.sh
 ```
 
-This didnt work on MacOS (-format -1 is not recognized), had to do it on genomika
+This didnt work on MacOS (-format -1 is not recognized), had to do it on genomika:
 ```
 ls wigs/* -format -1 | xargs cat | wigEncode stdin phyloP7way.wig phyloP7way.wib > wigEncode.log 2>&1 &
 ```
 
+Add it to database:
 ```
 hgLoadWiggle malGlo1 phyloP7way_local phyloP7way.wig -pathPrefix=/data/malGlo/phyloP7wayTrack
+```
+
+Create trackDb record in `kentsrc/trackDb/malGlo/malGlo1/trackDb.ra` with:
+
+```
+track phyloP7way_local
+shortLabel Multiz7way Cons. (local)
+longLabel Multiz7way Conservation by PhyloP (local)
+group compGeno
+visibility full
+noInherit on
+configurable on
+type wig -14.08 6.42
+maxHeightPixels 100:50:11
+viewLimits -4:4
+autoScale off
+spanList 1
+windowingFunction mean
+color 40,40,120
+altColor 120,40,40
+```
+
+Then:
+
+```
+make alpha
 ```
