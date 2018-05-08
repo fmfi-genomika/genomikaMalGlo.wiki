@@ -6,7 +6,7 @@
 ((malRes1 malGlo1) ((((malSym1 (malDer1 malCap1)) malEqu1) malNana1) malPac1))
 ```
 
-3) For our purposes, we need it separated with commas:
+3) For our purposes, we need to have it separated with commas:
 
 ```
 ((malRes1,malGlo1),((((malSym1,(malDer1,malCap1)),malEqu1),malNana1),malPac1))
