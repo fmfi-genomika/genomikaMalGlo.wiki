@@ -1,20 +1,18 @@
-THIS IS A DRAFT
+1) Download and install [Phast](http://compgen.cshl.edu/phast/), but it should be accessible on genomika
 
-1) Download and install [Phast](http://compgen.cshl.edu/phast/), but it should be accessible on ge
-
-Need to know, what the tree looks like:
+2) We need to know, what the tree looks like, which was done in previous task:
 
 ```
 ((malRes1 malGlo1) ((((malSym1 (malDer1 malCap1)) malEqu1) malNana1) malPac1))
 ```
 
-And add commas
+3) For our purposes, we need it separated with commas:
 
 ```
 ((malRes1,malGlo1),((((malSym1,(malDer1,malCap1)),malEqu1),malNana1),malPac1))
 ```
 
-2) Run phyloFit and phyloP
+4) Run phyloFit and phyloP, where aln.maf is alignment from previous task
 
 ```
 phyloFit --tree "((malRes1,malGlo1),((((malSym1,(malDer1,malCap1)),malEqu1),malNana1),malPac1))" --msa-format MAF aln.maf
@@ -22,34 +20,36 @@ phyloFit --tree "((malRes1,malGlo1),((((malSym1,(malDer1,malCap1)),malEqu1),malN
 
 We get pholyFit.mod out of this (it takes 5 mins locally, cca 20 minutes on genomika server)
 
-3)
+5)
 
 ```
 phyloP --msa-format MAF phyloFit.mod aln.maf > report.txt
 ```
-
-in our case, .maf file contained characters like "Y, W, R, M, ..." and they had to be replaced with "N" in order to make phyloP work
+in our case, this phyloP didn't work right away because .maf file contained characters like "Y, W, R, M, ..."
+We therefore replaced all characters other than ACGTacgtNn with N in order to make it work
 
 (1.5 mins locally, 6 mins on genomika server)
 
-4)
+6)
 Then execute scripts located here: https://github.com/fmfi-genomika/genomika-2017/tree/master/phast_scripts
 ```
 ./doPhyloFit.sh "((malRes1,malGlo1),((((malSym1,(malDer1,malCap1)),malEqu1),malNana1),malPac1))"
 ./doPhyloP.sh
 ```
+We advise you to read the code of those scripts to make sure you have the right files in the right directories
+We had to get the maf file split into multiple files, which these scripts expect to have
 
-This didnt work on MacOS (-format -1 is not recognized), had to do it on genomika:
+The following command didnt work on MacOS (-format -1 is not recognized), we had to do it on genomika:
 ```
 ls wigs/* -format -1 | xargs cat | wigEncode stdin phyloP7way.wig phyloP7way.wib > wigEncode.log 2>&1 &
 ```
 
-Add it to database:
+7) Add it to database:
 ```
 hgLoadWiggle malGlo1 phyloP7way_local phyloP7way.wig -pathPrefix=/data/malGlo/phyloP7wayTrack
 ```
 
-Create trackDb record in `kentsrc/trackDb/malGlo/malGlo1/trackDb.ra` with:
+8) Create trackDb record in `kentsrc/trackDb/malGlo/malGlo1/trackDb.ra` with:
 
 ```
 track phyloP7way_local
@@ -69,7 +69,7 @@ color 40,40,120
 altColor 120,40,40
 ```
 
-Then:
+9) rebuild genome browser
 
 ```
 make alpha
