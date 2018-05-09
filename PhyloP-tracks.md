@@ -39,6 +39,8 @@ Then execute scripts located here: https://github.com/fmfi-genomika/genomika-201
 We advise you to read the code of those scripts to make sure you have the right files in the right directories
 We had to get the maf file split into multiple files, which these scripts expect to have
 
+A single maf file can be split using `mafSplit -byTarget -useFullSequenceName ignore.bed chrom_split/ aln.maf`
+
 The following command didnt work on MacOS (-format -1 is not recognized), we had to do it on genomika:
 ```
 ls wigs/* -format -1 | xargs cat | wigEncode stdin phyloP7way.wig phyloP7way.wib > wigEncode.log 2>&1 &
