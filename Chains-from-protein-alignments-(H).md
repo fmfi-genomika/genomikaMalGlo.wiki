@@ -57,7 +57,7 @@ track proteinChains
 shortLabel Protein chains
 longLabel Chains from protein alignments 
 group varRep 
-type chain malGlo1
+type chain malSym1
 ```
 ### step 13
 Reload all tracks. From /kentsrc/trackDb/ 
