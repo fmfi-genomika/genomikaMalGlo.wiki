@@ -76,3 +76,27 @@ altColor 120,40,40
 ```
 make alpha
 ```
+
+THIS IS A DRAFT
+
+`
+hgLoadWiggle sacCer3 phyloPalign_local phyloPalign.wig -pathPrefix=/data/sacCer3/phyloPalignTrack
+`
+
+```
+track phyloPalign_local
+shortLabel Align Cons. (local)
+longLabel New Alignment Conservation by PhyloP (local)
+group compGeno
+visibility full
+noInherit on
+configurable on
+type wig -14.08 6.42
+maxHeightPixels 100:50:11
+viewLimits -4:4
+autoScale off
+spanList 1
+windowingFunction mean
+color 40,40,120
+altColor 120,40,40
+```
