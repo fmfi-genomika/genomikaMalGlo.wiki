@@ -47,7 +47,7 @@ A single maf file can be split using `mafSplit -byTarget -useFullSequenceName ig
 
 The last command didn't work on MacOS (-format -1 is not recognized), we had to do it on genomika
 
-# Add it
+# Load it into Genome Browser
 1) Add it to the database:
 ```
 hgLoadWiggle malGlo1 phyloPalign_local phyloPalign.wig -pathPrefix=/data/malGlo/taskK
