@@ -24,7 +24,7 @@ Our score is betwwen 64 and 2000, we choose 500 as threshold
 `python3 select_maf_alignments.py haf.maf 500 > alignments_500.maf`
 
 ### step 6
-e need convert it to psl format
+we need convert it to psl format
 `maf-convert psl -p alignments_500.maf > align_500.psl`
 
 ### step 7
@@ -36,6 +36,7 @@ hgsql malGlo1 -B -e "SELECT * FROM ncbi_genes" > malGlo1_gene_positions.txt
 hgsql malSym1 -B -e "SELECT * FROM ensGenesLocal" > malSym1_gene_positions.txt
 ```
 ### step 8
+Create chains
 `python3 protein_psl_to_genome_psl.py malGlo1_gene_positions.txt malSym1_gene_positions.txt malGlo1_chrom_lengths.txt malSym1_chrom_lengths.txt  align_500.psl > chains.psl`
 
 ### step 9
@@ -52,6 +53,7 @@ Insert chain table into database
 
 ### step 12
 edit trackDb.ra
+type chain - other chain
 ```
 track proteinChains 
 shortLabel Protein chains
