@@ -50,15 +50,15 @@ The last command didn't work on MacOS (-format -1 is not recognized), we had to 
 # Load it into Genome Browser
 1) Add it to the database:
 ```
-hgLoadWiggle malGlo1 phyloPalign_local phyloPalign.wig -pathPrefix=/data/malGlo/taskK
+hgLoadWiggle malGlo3 phyloP7way_local phyloP7way.wig -pathPrefix=/data/malGlo/again_task_K
 ```
 
 2) Create trackDb record in `kentsrc/trackDb/malGlo/malGlo1/trackDb.ra` with:
 
 ```
-track phyloPalign_local
-shortLabel Align Cons. (local)
-longLabel New Alignment Conservation by PhyloP (local)
+track phyloP7way_local
+shortLabel Multiz7way Cons. (local)
+longLabel Multiz7way Conservation by PhyloP (local)
 group compGeno
 visibility full
 noInherit on
