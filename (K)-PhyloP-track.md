@@ -34,6 +34,10 @@ We therefore replaced all characters other than ACGTacgtNn with N in order to ma
 (1.5 mins locally, 6 mins on genomika server)
 
 3)
+We were given a single MAF file, we split it into multiple files and put it inside `maf/` folder by executing:
+
+```mafSplit -byTarget -useFullSequenceName ignore.bed maf/ aln.maf```
+
 Then execute scripts located here: https://github.com/fmfi-genomika/genomika-2017/tree/master/phast_scripts
 ```
 ./doPhyloFit.sh "((malRes1,malGlo1),((((malSym1,(malDer1,malCap1)),malEqu1),malNana1),malPac1))"
@@ -41,9 +45,6 @@ Then execute scripts located here: https://github.com/fmfi-genomika/genomika-201
 ls wigs/* -format -1 | xargs cat | wigEncode stdin phyloP7way.wig phyloP7way.wib > wigEncode.log 2>&1 &
 ```
 We advise you to read the code of those scripts to make sure you have the right files in the right directories
-We had to get the maf file split into multiple files, which these scripts expect to have
-
-A single maf file can be split using `mafSplit -byTarget -useFullSequenceName ignore.bed chrom_split/ aln.maf`
 
 The last command didn't work on MacOS (-format -1 is not recognized), we had to do it on genomika
 
